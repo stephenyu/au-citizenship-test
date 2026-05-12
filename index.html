@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Australian Citizenship Practice Test</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <section id="start-view" class="view">
+      <h1>Australian Citizenship Practice Test</h1>
+      <p class="lede">
+        20 questions — 15 General Knowledge and 5 Australian Values.
+        Pick an answer for each question, then submit to see how you did.
+      </p>
+      <ul class="rules">
+        <li>To pass, score at least 75% overall <em>and</em> get all 5 Values questions correct.</li>
+        <li>No timer. Take as long as you like.</li>
+        <li>You can navigate back and change answers before submitting.</li>
+      </ul>
+      <button id="start" class="primary">Start Test</button>
+    </section>
+
+    <section id="quiz-view" class="view hidden">
+      <div class="progress-row">
+        <span id="progress">Question 1 of 20</span>
+        <span id="category-badge" class="badge"></span>
+      </div>
+      <h2 id="question-text"></h2>
+      <form id="answers" class="answers"></form>
+      <div class="nav">
+        <button id="prev" class="secondary">Previous</button>
+        <button id="next" class="primary" disabled>Next</button>
+        <button id="submit" class="primary hidden" disabled>Submit</button>
+      </div>
+    </section>
+
+    <section id="results-view" class="view hidden">
+      <div id="summary"></div>
+      <h3>Question review</h3>
+      <ol id="review"></ol>
+      <button id="retake" class="primary">New Test</button>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

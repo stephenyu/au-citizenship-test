@@ -1,0 +1,258 @@
+:root {
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --ink: #1a1f2e;
+  --muted: #5b6478;
+  --border: #d8dde7;
+  --primary: #00407a;
+  --primary-hover: #002a52;
+  --accent: #00843d;
+  --wrong: #c1272d;
+  --wrong-bg: #fdecec;
+  --right: #00843d;
+  --right-bg: #e6f4ec;
+  --shadow: 0 2px 10px rgba(20, 30, 60, 0.06);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 20px 80px;
+}
+
+.view {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 32px;
+  box-shadow: var(--shadow);
+}
+
+.hidden { display: none !important; }
+
+h1 {
+  margin: 0 0 12px;
+  font-size: 28px;
+}
+
+h2 {
+  margin: 16px 0 20px;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+h3 {
+  margin: 24px 0 12px;
+  font-size: 18px;
+}
+
+.lede {
+  font-size: 16px;
+  color: var(--muted);
+  margin: 0 0 16px;
+}
+
+.rules {
+  margin: 0 0 28px;
+  padding-left: 20px;
+  color: var(--muted);
+}
+
+.rules li { margin-bottom: 6px; }
+
+button {
+  font: inherit;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button.primary {
+  background: var(--primary);
+  color: white;
+}
+
+button.primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+button.secondary {
+  background: white;
+  color: var(--primary);
+  border-color: var(--border);
+}
+
+button.secondary:hover:not(:disabled) {
+  border-color: var(--primary);
+}
+
+.progress-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.badge {
+  background: #eaf0fa;
+  color: var(--primary);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.answers {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 0 28px;
+}
+
+.answer-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  background: #fbfcfe;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.answer-option:hover {
+  border-color: var(--primary);
+}
+
+.answer-option input[type="radio"] {
+  margin-top: 3px;
+  accent-color: var(--primary);
+}
+
+.answer-option.selected {
+  border-color: var(--primary);
+  background: #eaf0fa;
+}
+
+.answer-option span {
+  flex: 1;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.nav button:last-child { margin-left: auto; }
+
+/* Results */
+#summary {
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 8px;
+}
+
+#summary.pass {
+  background: var(--right-bg);
+  border: 1px solid var(--right);
+}
+
+#summary.fail {
+  background: var(--wrong-bg);
+  border: 1px solid var(--wrong);
+}
+
+#summary .verdict {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+#summary.pass .verdict { color: var(--right); }
+#summary.fail .verdict { color: var(--wrong); }
+
+#summary .breakdown {
+  margin: 0;
+  color: var(--ink);
+}
+
+#review {
+  padding-left: 28px;
+}
+
+.review-item {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.review-item:last-child {
+  border-bottom: none;
+}
+
+.review-q {
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.review-cat {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-right: 8px;
+}
+
+.review-a {
+  margin: 4px 0;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.review-a.right {
+  background: var(--right-bg);
+  color: var(--right);
+}
+
+.review-a.wrong {
+  background: var(--wrong-bg);
+  color: var(--wrong);
+  text-decoration: line-through;
+}
+
+.review-a .label {
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+#retake {
+  margin-top: 16px;
+}
